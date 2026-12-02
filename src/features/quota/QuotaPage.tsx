@@ -386,8 +386,8 @@ export function QuotaPage() {
   const pendingRefreshRef = useRef<number | null>(null);
   const prevLoadingRef = useRef(loading);
 
-  // 刷新全部：先重取文件列表，待其落定（loading 下降沿）再批量拉当前页额度
-  const handleRefreshAll = useCallback(() => {
+  // 刷新本页额度：先重取文件列表，待其落定（loading 下降沿）再批量拉当前页额度
+  const handleRefreshPage = useCallback(() => {
     if (disableControls) return;
     pendingRefreshRef.current = sessionGeneration;
     void loadFiles();
@@ -445,7 +445,7 @@ export function QuotaPage() {
         disableControls={disableControls}
         showEmails={showEmails}
         onToggleEmails={handleToggleEmails}
-        onRefreshAll={handleRefreshAll}
+        onRefreshPage={handleRefreshPage}
       />
 
       <section className={styles.workbench}>
