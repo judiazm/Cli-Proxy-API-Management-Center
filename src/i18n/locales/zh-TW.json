@@ -1,4 +1,12 @@
 {
+  "recovery": {
+    "sign_in": "重新登入",
+    "sign_in_required": "需要重新登入",
+    "expired_sign_in_required": "已過期，需要重新登入",
+    "wrongCallback": "請貼上本次登入的回呼網址。",
+    "sign_in_hint": "請在這裡登入同一個帳號。在其他機器或用戶端登入不會更新此代理上的憑證。",
+    "signed_in": "已重新登入"
+  },
   "common": {
     "login": "登入",
     "logout": "登出",
@@ -554,12 +562,14 @@
     "credit_unlimited": "無限額",
     "reset_credits_label": "主動重置次數",
     "reset_credits_expiry_label": "主動重置過期時間（{{timezone}}）",
+    "reset_credit_select": "選擇重設券",
+    "reset_credit_hint": "將消耗所選重設券來重置「{{name}}」的 Codex 配額。到期時間為本地時間。",
+    "reset_credit_unavailable": "重設券已無法使用，請重新整理配額後再選擇。",
     "reset_credit_number": "第 {{index}} 次",
     "reset_credits_expiry_failed": "主動重置過期時間取得失敗：{{message}}",
     "reset_credits_invalid_payload": "主動重置過期時間回應格式無效",
     "reset_button": "重置配額",
     "reset_confirm_title": "重置 Codex 配額",
-    "reset_confirm_message": "將消耗 1 次主動重置次數來重置「{{name}}」的 Codex 配額。是否繼續？",
     "reset_confirm_button": "確認重置",
     "reset_not_confirmed": "沒確認重置是否成功。請先重新整理配額，再決定是否重試。",
     "reset_refresh_failed": "配額已重置，但無法讀取最新點數。請重新整理配額，不要再次兌換。",
@@ -2825,6 +2835,7 @@
     "intro": "選擇一個 Codex 憑證。完成瀏覽器授權後，SIWC 會綁定到該憑證。",
     "target": "憑證",
     "active": "已啟用",
+    "invalid": "已失效",
     "bound": "已綁定 · 未啟用",
     "unbound": "未綁定",
     "expires": "到期 {{date}}",

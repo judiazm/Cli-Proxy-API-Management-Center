@@ -1,4 +1,12 @@
 {
+  "recovery": {
+    "sign_in": "重新登录",
+    "sign_in_required": "需要重新登录",
+    "expired_sign_in_required": "已过期，需要重新登录",
+    "wrongCallback": "请粘贴本次登录的回调地址。",
+    "sign_in_hint": "请在这里登录同一个账号。在其他机器或客户端登录不会更新此代理上的凭证。",
+    "signed_in": "已重新登录"
+  },
   "common": {
     "login": "登录",
     "logout": "退出登录",
@@ -554,12 +562,14 @@
     "credit_unlimited": "无限额",
     "reset_credits_label": "主动重置次数",
     "reset_credits_expiry_label": "主动重置过期时间（{{timezone}}）",
+    "reset_credit_select": "选择重置券",
+    "reset_credit_hint": "将消耗所选重置券来重置 \"{{name}}\" 的 Codex 额度。到期时间为本地时间。",
+    "reset_credit_unavailable": "重置券已不可用，请刷新额度后重新选择。",
     "reset_credit_number": "第 {{index}} 次",
     "reset_credits_expiry_failed": "主动重置过期时间获取失败：{{message}}",
     "reset_credits_invalid_payload": "主动重置过期时间响应格式无效",
     "reset_button": "重置额度",
     "reset_confirm_title": "重置 Codex 额度",
-    "reset_confirm_message": "将消耗 1 次主动重置次数来重置 \"{{name}}\" 的 Codex 额度。是否继续？",
     "reset_confirm_button": "确认重置",
     "reset_not_confirmed": "没确认重置是否成功。请先刷新额度，再决定是否重试。",
     "reset_refresh_failed": "额度已重置，但未能读取最新积分。请刷新额度，不要再次兑换。",
@@ -2825,6 +2835,7 @@
     "intro": "选择一个 Codex 凭证。完成浏览器授权后，SIWC 会绑定到该凭证。",
     "target": "凭证",
     "active": "已启用",
+    "invalid": "已失效",
     "bound": "已绑定 · 未启用",
     "unbound": "未绑定",
     "expires": "到期 {{date}}",
