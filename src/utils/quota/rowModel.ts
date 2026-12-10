@@ -20,6 +20,7 @@ import type {
   CodexQuotaState,
   CopilotQuotaState,
   DevinQuotaState,
+  GoogleUltraQuotaState,
   KimiQuotaState,
   MetaQuotaState,
   PluginQuotaState,
@@ -42,7 +43,16 @@ import { clampPercent, remainingFromUsed } from './tone';
  * `QuotaProviderType` is an alias of it.
  */
 export type QuotaProviderFamily =
-  'antigravity' | 'claude' | 'codex' | 'copilot' | 'devin' | 'kimi' | 'meta' | 'plugin' | 'xai';
+  | 'antigravity'
+  | 'claude'
+  | 'codex'
+  | 'copilot'
+  | 'devin'
+  | 'google-ultra'
+  | 'kimi'
+  | 'meta'
+  | 'plugin'
+  | 'xai';
 
 /** Column key for the manual-reset ledger, which is not a usage window. */
 export const MANUAL_RESETS_COLUMN_ID = '__manual_resets__';
@@ -591,6 +601,27 @@ const buildAntigravityModel = (quota: AntigravityQuotaState): QuotaCredentialRow
   };
 };
 
+const buildGoogleUltraModel = (quota: GoogleUltraQuotaState): QuotaCredentialRowModel => {
+  const windows = quota.groups.flatMap((group) =>
+    group.buckets.map<QuotaWindowCell>((bucket) => ({
+      columnId: `google-ultra|${bucket.id}`,
+      label: `${group.label} · ${bucket.label}`,
+      remainingPercent: clampPercent(bucket.remainingFraction * 100),
+      resetLabel: null,
+      resetAtMs: bucket.resetAtMs ?? null,
+    }))
+  );
+  return {
+    ...EMPTY_MODEL,
+    windows,
+    notes: (quota.modelErrors ?? []).map((message) => ({
+      valueKey: 'google_ultra_quota.load_failed',
+      valueParams: { message },
+    })),
+    messageKey: windows.length === 0 ? 'plugin_quota.empty_data' : null,
+  };
+};
+
 /** Backend-declared quota providers use the same bucket shape as Antigravity. */
 const buildPluginModel = (quota: PluginQuotaState): QuotaCredentialRowModel => {
   const plan =
@@ -686,6 +717,8 @@ export function buildQuotaRowModel(
       return buildXaiModel(quota as XaiQuotaState);
     case 'antigravity':
       return buildAntigravityModel(quota as AntigravityQuotaState);
+    case 'google-ultra':
+      return buildGoogleUltraModel(quota as GoogleUltraQuotaState);
     case 'plugin':
       return buildPluginModel(quota as PluginQuotaState);
     default:

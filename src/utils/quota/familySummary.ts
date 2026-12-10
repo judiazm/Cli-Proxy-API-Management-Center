@@ -85,6 +85,7 @@ const BINDING_PREFERENCE: Record<QuotaProviderFamily, readonly string[]> = {
     'antigravity_quota.daily_limit',
     'antigravity_quota.five_hour_limit',
   ],
+  'google-ultra': [],
   kimi: [],
   plugin: [],
 };

@@ -21,6 +21,34 @@ export const isManagementPath = (path: string): boolean =>
   path.startsWith(`${MANAGEMENT_API_PREFIX}/`) ||
   LEGACY_MANAGEMENT_PATH.test(path);
 
+const rawLowerCache = new WeakMap<LogEntry, string>();
+const managementEntryCache = new WeakMap<LogEntry, boolean>();
+
+const getRawLower = (entry: LogEntry): string => {
+  let cached = rawLowerCache.get(entry);
+  if (cached === undefined) {
+    cached = entry.raw.toLowerCase();
+    rawLowerCache.set(entry, cached);
+  }
+  return cached;
+};
+
+const isManagementEntry = (entry: LogEntry): boolean => {
+  let cached = managementEntryCache.get(entry);
+  if (cached === undefined) {
+    const rawPath = entry.path;
+    if (!rawPath) {
+      cached = false;
+    } else {
+      const queryIndex = rawPath.indexOf('?');
+      const path = queryIndex >= 0 ? rawPath.slice(0, queryIndex) : rawPath;
+      cached = isManagementPath(path);
+    }
+    managementEntryCache.set(entry, cached);
+  }
+  return cached;
+};
+
 /** Cache only the current buffer. Repeated text remains separate records. */
 export function createLogParserCache() {
   let cache = new Map<number, LogEntry>();
@@ -44,10 +72,10 @@ export function searchLogEntries(
   hideManagement: boolean
 ): LogEntry[] {
   const needle = query.trim().toLowerCase();
+  if (!hideManagement && !needle) return entries.slice();
   return entries.filter((entry) => {
-    const path = entry.path?.split('?')[0];
-    if (hideManagement && path && isManagementPath(path)) return false;
-    return !needle || entry.raw.toLowerCase().includes(needle);
+    if (hideManagement && isManagementEntry(entry)) return false;
+    return !needle || getRawLower(entry).includes(needle);
   });
 }
 
