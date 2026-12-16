@@ -32,24 +32,25 @@ test('handles snake case, explicit zero and omitted proto3 zero', () => {
   }
 });
 
-test('shows SIWG readings and partial errors in the compact quota family', () => {
-  const group = parseGoogleUltraGroup('gemini-example', {
-    quotaItems: [{ type: 'TOKENS', remainingPercentage: 62.5, resetTime: '2026-12-11T08:00:00Z' }],
+test('shows the shared monthly SIWG reading in the compact quota family', () => {
+  const group = parseGoogleUltraGroup({
+    remainingPercentage: 62.5,
+    resetTime: '2026-12-11T08:00:00Z',
   });
   expect(group).not.toBeNull();
   const model = buildQuotaRowModel('google-ultra', {
     status: 'success',
     groups: [group!],
-    modelErrors: ['other-model: unavailable'],
   });
   expect(model?.windows).toEqual([
     expect.objectContaining({
-      columnId: 'google-ultra|gemini-example:TOKENS:0',
+      columnId: 'google-ultra|monthly',
+      labelKey: 'google_ultra_quota.monthly',
       remainingPercent: 62.5,
       resetAtMs: Date.parse('2026-12-11T08:00:00Z'),
     }),
   ]);
-  expect(model?.notes[0]?.valueParams).toEqual({ message: 'other-model: unavailable' });
+  expect(model?.notes).toEqual([]);
   expect(
     buildQuotaFamilySummary('google-ultra', [{ key: 'fixture', model }], Date.UTC(2026, 11, 10))
       .binding?.totalRemainingPercent

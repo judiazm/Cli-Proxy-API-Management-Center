@@ -605,7 +605,7 @@ const buildGoogleUltraModel = (quota: GoogleUltraQuotaState): QuotaCredentialRow
   const windows = quota.groups.flatMap((group) =>
     group.buckets.map<QuotaWindowCell>((bucket) => ({
       columnId: `google-ultra|${bucket.id}`,
-      label: `${group.label} · ${bucket.label}`,
+      labelKey: bucket.label,
       remainingPercent: clampPercent(bucket.remainingFraction * 100),
       resetLabel: null,
       resetAtMs: bucket.resetAtMs ?? null,
@@ -614,10 +614,6 @@ const buildGoogleUltraModel = (quota: GoogleUltraQuotaState): QuotaCredentialRow
   return {
     ...EMPTY_MODEL,
     windows,
-    notes: (quota.modelErrors ?? []).map((message) => ({
-      valueKey: 'google_ultra_quota.load_failed',
-      valueParams: { message },
-    })),
     messageKey: windows.length === 0 ? 'plugin_quota.empty_data' : null,
   };
 };
